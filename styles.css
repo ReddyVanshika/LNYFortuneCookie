@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #b9e493 0%, #99ef9f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cookie-container {
+    margin: 40px 0;
+}
+
+.instruction {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-top: 30px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.fortune-cookie {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.fortune-cookie:hover {
+    transform: scale(1.1);
+}
+
+.cookie-half {
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    background: linear-gradient(135deg, #f4e4c1 0%, #d4a574 100%);
+    border-radius: 50%;
+    border: 3px solid #c9984a;
+    transition: all 0.6s ease;
+}
+
+.cookie-left {
+    left: 0;
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    transform: translateX(25px) rotate(-25deg);
+}
+
+.cookie-right {
+    right: 0;
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+    transform: translateX(-25px) rotate(25deg);
+}
+
+.fortune-cookie.cracked .cookie-left {
+    transform: translateX(-30px) rotate(-15deg);
+}
+
+.fortune-cookie.cracked .cookie-right {
+    transform: translateX(30px) rotate(15deg);
+}
+
+.fortune-display {
+    margin-top: 40px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.fortune-display.show {
+    opacity: 1;
+}
+
+.fortune-paper {
+    background: #fffef0;
+    border: 2px solid #d4a574;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.fortune-paper::before {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 1.5rem;
+}
+
+.fortune-paper::after {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+}
+
+.fortune-text {
+    font-size: 1.4rem;
+    color: #333;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+.email-section {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.email-prompt {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.email-form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#email-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: 2px solid #667eea;
+    border-radius: 25px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#email-input:focus {
+    border-color: #764ba2;
+}
+
+#submit-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+#submit-btn:active {
+    transform: translateY(0);
+}
+
+.submission-message {
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.submission-message.success {
+    color: #28a745;
+}
+
+.submission-message.error {
+    color: #dc3545;
+}
+
+.reset-section {
+    margin-top: 30px;
+}
+
+.reset-section button {
+    padding: 12px 30px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.reset-section button:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .fortune-text {
+        font-size: 1.2rem;
+    }
+
+    .email-form {
+        flex-direction: column;
+    }
+
+    #email-input {
+        min-width: 100%;
+    }
+}

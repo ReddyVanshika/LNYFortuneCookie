@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortune Cookie - Lunar New Year</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Lunar New Year Fortune Cookie</h1>
+        
+        <div id="cookie-container" class="cookie-container">
+            <div id="fortune-cookie" class="fortune-cookie">
+                <div class="cookie-half cookie-left"></div>
+                <div class="cookie-half cookie-right"></div>
+            </div>
+            <p class="instruction">Click the fortune cookie to reveal your fortune!</p>
+        </div>
+
+        <div id="fortune-display" class="fortune-display hidden">
+            <div class="fortune-paper">
+                <p id="fortune-text" class="fortune-text"></p>
+            </div>
+            
+            <div class="email-section">
+                <p class="email-prompt">Lock in your prediction by entering your Microsoft email to join the mailing list</p>
+                <div class="email-form">
+                    <input type="email" id="email-input" placeholder="your.email@microsoft.com" />
+                    <button id="submit-btn" onclick="submitEmail()">Submit</button>
+                </div>
+                <p id="submission-message" class="submission-message hidden"></p>
+            </div>
+        </div>
+
+        <div id="reset-section" class="reset-section hidden">
+            <button onclick="resetCookie()">Get Another Fortune</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
